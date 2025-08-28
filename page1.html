@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROG Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* background: #111; */
+    }
+
+    /* Navbar container */
+    .navbar {
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+    }
+
+    /* Left Logo */
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    .navbar .logo span {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* Menu */
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      margin: 0 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Right side (ASUS + search) */
+    .navbar .right-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .asus-logo img {
+      width: 98px;
+      margin-right: 20px;
+    }
+
+    .navbar .search {
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      font-family: Champion Gothic Middleweight;
+      size: 2;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%; /* for 3 slides */
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .slide img {
+      width: 35%;
+      
+      object-fit: cover;
+    }
+
+   
+    /* Controls */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 30px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+    .label{
+        width: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center
+        /* padding: 20px;
+        margin: 30px; */
+    }
+
+     .img-left {
+     
+      justify-content: center;
+      align-items: center;
+      float: center;
+      border-radius: 8px; /* makes rounded corners */
+      width: 150px; /* optional size */
+      padding:70px ;
+      margin-right: 10px;
+    }
+
+    .img-right {
+      float: right;
+      border-radius: 8px;
+      width: 150px;
+      margin-left: 10px;
+      padding: 20px;
+    }
+
+    .container {
+      overflow: auto; /* prevents layout issues with floats */
+    }
+
+    .center-img {
+      display: block;        /* makes the image a block element */
+      margin-left: auto;     /* centers horizontally */
+      margin-right: auto;
+      border-radius: 8px;    /* rounded corners */
+      width: 200px;          /* optional: control size */
+    }
+
+    /* card */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;              /* allows wrapping on smaller screens */
+      gap: 20px;                    /* space between cards */
+      justify-content: center;      /* centers cards evenly */
+    }
+
+    .card {
+      width: 18rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+      font-weight: bold;
+    }
+
+    .card-subtitle {
+      font-size: 1rem;
+      color: #6c757d;
+      margin: 0 0 12px 0;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .card-link {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 12px;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* btn */
+
+    .btn {
+      background-color: #007bff; /* Blue background */
+      color: rgb(255, 255, 255);              /* White text */
+      padding: 10px 20px;        /* Space inside */
+      border: none;              /* No border */
+      border-radius: 6px;        /* Rounded corners */
+      cursor: pointer;  
+      font-family: Champion Gothic Middleweight;         /* Pointer on hover */
+      font-size: 16px;           /* Text size */
+    }
+
+    .btn:hover {
+      background-color: #0056b3; /* Darker blue when hovered */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <!-- Left Logo -->
+    <div class="logo">
+      <img src="img/logo asus.png" alt="ROG Logo">
+      <!-- <span>REPUBLIC OF GAMERS</span> -->
+    </div>
+
+    <!-- Center Menu -->
+
+    <ul>
+      
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="page1.html">LABTOP</a></li>
+      <li><a href="page2.html">MOINTORS</a></li>
+      <li><a href="page3.html">HEADSET& AUDIO</a></li>
+      <li><a href="Contect.html">CONTECT</a></li>
+      <li><a href="#">SUPPORT</a></li>
+    </ul>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="asus-logo">
+        <img src="img/image copy 2.png" alt="ASUS Logo" >
+      </div>
+      <div class="search">
+        <img src="img/Icon search.png" alt="" width="25px">
+      </div>
+    </div>
+  </div>
+
+     <!-- banner   -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="img/computer3.webp" alt="ROG Ally" >
+        
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="img/computer2.webp" alt="Innovation">
+        <div class="caption">
+         
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="img/fwebp.webp" alt="ROG Community">
+        
+      </div>
+
+    </div>
+  
+
+    <!-- Controls -->
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+
+    function moveSlide(step) {
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Auto play every 5s
+    setInterval(() => moveSlide(1), 5000);
+  </script>
+<div class="container" align="center">
+    <a href="page1.html">
+     
+      <img src="img/image copy 3.png" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page2.html">
+
+      <img src="img/fwebp (5).webp" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page3.html">
+
+      <img src="img/image copy 4.png" alt="Left Image" class="img-left" >
+    </a>
+    
+  </div>
+  <!-- card -->
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/w273.webp" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">FOG Flow Z13(2025)</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>AMD XDNA™ NPU up to <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;50TOPS</li>
+          <li>AMD Ryzen™ AI MAX+ 395<br>&nbsp;&nbsp;&nbsp;&nbsp; Processor</li>
+          <li>13.4" 2.5K (2560 x 1600,<br>&nbsp;&nbsp;&nbsp;&nbsp; WQXGA) 16:10 180HzROG<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nebula Display <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touchscreen</li>
+          <li>1TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 5.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow Z13-ACRNM RMT02</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 4070 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>13th Gen Intel® Core™ i9-<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13900H Processor</li>
+          <li>13.4" QHD+ (2560 x 1600, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WQXGA) 16:10 165Hz ROG <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nebula Display</li>
+          <li>1TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 6.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow X13(2023)</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>AMD Ryzen™ 9 7940HS <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>13.4" FHD+ (1920 x 1200,<br>&nbsp;&nbsp;&nbsp;&nbsp; WUXGA) 16:10 120Hz <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touchscreen</li>
+          <li>512GB M.2 NVMe™ PCIe® 4.0<br>&nbsp;&nbsp;&nbsp;&nbsp; SSD storage</li><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 7.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow Z13(2023)</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 4060 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>13th Gen Intel® Core™ i9-<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13900H Processor</li>
+          <li>13.4" QHD+ (2560 x 1600, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WQXGA) 16:10 165Hz ROG<br>&nbsp;&nbsp;&nbsp;&nbsp; Nebula Display</li>
+          <li>1TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 8.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">FOG Flow X16(2022)</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™<br>&nbsp;&nbsp;&nbsp;&nbsp; 3070Ti Laptop GPU</li>
+          <li>AMD Ryzen™ 9 6900HS <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>16" QHD+ (2560 x 1600, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WQXGA) 16:10 165Hz ROG<br>&nbsp;&nbsp;&nbsp;&nbsp; Nebula HDR Display <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touchscreen</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Performance SSD storage</li>
+          <li>ROG XG Mobile (AMD <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Radeon™ RX 6850M XT)</li><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 9.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow Z13(2022)</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>NVIDIA® GeForce RTX™ 3050 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>12th Gen Intel® Core™ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i7-12700H Processor</li>
+          <li>13.4" FHD+ (1920 x 1200,<br>&nbsp;&nbsp;&nbsp;&nbsp; WUXGA) 16:10 120Hz <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touchscreen</li>
+          <li>512GB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 10.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow X13(2022)</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>NVIDIA® GeForce RTX™ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3050Ti Laptop GPU</li>
+          <li>AMD Ryzen™ 9 6900HS <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>13.4" UHD+ (3840 x 2400,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WQUXGA) 16:10 60Hz<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; touchscreen</li>
+          <li>1TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li>
+          <li>ROG XG Mobile (AMD <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Radeon™ RX 6850M XT)</li><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 11.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Flow X13</h5>
+        <p class="card-text">
+          <li>Windows 10 Home</li>
+          <li>NVIDIA® GeForce RTX™ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3050Ti Laptop GPU</li>
+          <li>AMD Ryzen™ 9 5900HS <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>13.4" UHD+ (3840 x 2400, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WQUXGA) 16:10 60Hz <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;touchscreen</li>
+          <li>1TB M.2 NVMe™ PCIe® 3.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 12.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Zephyrus G16(2025) GA605</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 5050<br>&nbsp;&nbsp;&nbsp;&nbsp; Laptop GPU</li>
+          <li>AMD XDNA™ NPU up to <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;50TOPS</li>
+          <li>AMD Ryzen™ AI 7 350 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>16" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz OLED ROG <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nebula Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SSD storage</li><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 13.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Zephyrus G14 (2025) GA605</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 5050 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>AMD XDNA™ NPU up to <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16TOPS</li>
+          <li>AMD Ryzen™ 9 270 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>14" 3K (2880 x 1800) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 120Hz OLED ROG <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nebula Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 14.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix G16 (2025)</h5>
+        <p class="card-text"> 
+          <li>Windows 11 Home</li>
+          <li>NVIDIA® GeForce RTX™ 5050 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>13th Gen Intel® Core™ i5- <br>&nbsp;&nbsp;&nbsp;&nbsp;
+            13450HX Processor</li>
+          <li>16" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz ROG Nebula <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 15.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix G18 (2025)</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>NVIDIA® GeForce RTX™ 5050 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>Intel® Core™ i7-14650HX <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>18" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz ROG Nebula <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 16.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix G16 (2025) G614</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 5050 <br>&nbsp;&nbsp;&nbsp;&nbsp; Laptop GPU</li>
+          <li>AMD Ryzen™ 9 8940HX <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>16" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz ROG Nebula <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;
+            SSD storage</li><br>
+             <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 17.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix G18 (2025) G814</h5>
+        <p class="card-text">
+          <li>Windows 11 Home</li>
+          <li>NVIDIA® GeForce RTX™ 5050 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>AMD Ryzen™ 9 8940HX <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>18" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz ROG Nebula <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Display</li>
+          <li>2TB M.2 NVMe™ PCIe® 4.0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSD storage</li> <br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 19.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix SCAR 18 (2025)</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 5090 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>Intel® Core™ Ultra 9 Processor <br>&nbsp;&nbsp;&nbsp;&nbsp; 275HX</li>
+          <li>18" 2.5K (2560 x 1600, WQXGA) <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;16:10 240Hz ROG Nebula HDR <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Display</li>
+          <li>2TB + 2TB M.2 NVMe™ PCIe® <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.0 Performance SSD storage <br>&nbsp;&nbsp;&nbsp;&nbsp;(RAID 0)</li> <br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 18.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix SCAR 16 (2024)</h5>
+        <p class="card-text">
+          <li>Windows 11 Pro</li>
+          <li>NVIDIA® GeForce RTX™ 4090 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Laptop GPU</li>
+          <li>Intel® Core™ i9-14900HX &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processor</li>
+          <li>16" QHD+ (2560 x 1600,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WQXGA) 16:10 240Hz ROG <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nebula HDR Display</li>
+          <li>2TB + 2TB M.2 NVMe™ PCIe® <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.0 Performance SSD storage <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(RAID 0)</li> <br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+</body>
+</html>

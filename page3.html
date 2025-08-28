@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROG Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* background: #111; */
+    }
+
+    /* Navbar container */
+    .navbar {
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+    }
+
+    /* Left Logo */
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    .navbar .logo span {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* Menu */
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      margin: 0 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Right side (ASUS + search) */
+    .navbar .right-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .asus-logo img {
+      width: 98px;
+      margin-right: 20px;
+    }
+
+    .navbar .search {
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%; /* for 3 slides */
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .slide img {
+      width: 35%;
+      
+      object-fit: cover;
+    }
+
+    /* Caption */
+    /* .caption {
+      position: absolute;
+      bottom: 20%;
+      left: 10%;
+      color: white;
+    } */
+
+    /* .caption h1 {
+      font-size: 60px;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.2;
+    } */
+
+    /* .caption p {
+      font-size: 22px;
+      color: #ffcc00;
+      font-weight: bold;
+    } */
+
+    /* Controls */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 30px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+    .lable{
+       width: 100%;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+      
+    }
+     .img-left {
+     
+      justify-content: center;
+      align-items: center;
+      float: center;
+      border-radius: 8px; /* makes rounded corners */
+      width: 150px; /* optional size */
+      padding:70px ;
+      margin-right: 10px;
+    }
+    /* card */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;              /* allows wrapping on smaller screens */
+      gap: 20px;                    /* space between cards */
+      justify-content: center;      /* centers cards evenly */
+    }
+
+    .card {
+      width: 18rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+      font-weight: bold;
+    }
+
+    .card-subtitle {
+      font-size: 1rem;
+      color: #6c757d;
+      margin: 0 0 12px 0;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      font-family: Aptos (Body);
+    }
+
+    .card-link {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 12px;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+    }
+    /* btn */
+
+    .btn {
+      background-color: #007bff; /* Blue background */
+      color: rgb(255, 255, 255);              /* White text */
+      padding: 10px 20px;        /* Space inside */
+      border: none;              /* No border */
+      border-radius: 6px;        /* Rounded corners */
+      cursor: pointer;  
+      font-family: Champion Gothic Middleweight;         /* Pointer on hover */
+      font-size: 16px;           /* Text size */
+    }
+
+    .btn:hover {
+      background-color: #0056b3; /* Darker blue when hovered */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <!-- Left Logo -->
+    <div class="logo">
+      <img src="img/logo asus.png" alt="ROG Logo">
+      <!-- <span>REPUBLIC OF GAMERS</span> -->
+    </div>
+
+    <!-- Center Menu -->
+    <ul>
+       <li><a href="index.html">HOME</a></li>
+      <li><a href="page1.html">LABTOP</a></li>
+      <li><a href="page2.html">MOINTORS</a></li>
+      <li><a href="page3.html">HEADSET& AUDIO</a></li>
+      <li><a href="Contect.html">CONTECT</a></li>
+      <li><a href="#">SUPPORT</a></li>
+    </ul>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="asus-logo">
+        <img src="img/image copy 2.png" alt="ASUS Logo" >
+      </div>
+      <div class="search">
+        <img src="img/Icon search.png" alt="" width="25px">
+      </div>
+    </div>
+  </div>
+
+     <!-- banner   -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="img/fwebp (10).webp" alt="ROG Ally" >
+        
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="img/fwebp (11).webp" alt="Innovation">
+        <div class="caption">
+         
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="img/fwebp (12).webp" alt="ROG Community">
+        
+      </div>
+
+    </div>
+  
+
+    <!-- Controls -->
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+
+    function moveSlide(step) {
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Auto play every 5s
+    setInterval(() => moveSlide(1), 5000);
+  </script>
+<div class="container" align="center">
+    <a href="page1.html">
+     
+      <img src="img/image copy 3.png" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page2.html">
+
+      <img src="img/fwebp (5).webp" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page3.html">
+
+      <img src="img/image copy 4.png" alt="Left Image" class="img-left" >
+    </a>
+    <!-- <img src="img/fwebp (5).webp" alt="Centered Image" class="center-img">
+    <img src="img/image copy 4.png" alt="Right Image" class="img-right" width="80px"> -->
+    
+  </div>
+  <!-- card -->
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 36.png" alt="ROG">
+      <div class="card-body">
+        <h5 class="card-title">ROG Pelta Gaming Headset</h5>
+        <p class="card-text">
+          Tri-mode RGB gaming headset with ROG SpeedNova wireless technology, 50 mm ROG titanium-plated diaphragm drivers, 
+          refined wireless sound signature, 10 mm super-wideband boom microphone, lightweight 309-g design, plus ASUS Aura Sync RGB lighting <br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 37.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta II Gaming Headset</h5>
+        <p class="card-text">
+          Tri-mode wireless gaming headset with ROG SpeedNova, 50 mm titanium-plated diaphragm drivers, and refined wireless sound signature, 10 mm super-wideband boom microphone,
+           DualFlow Audio, up to 110-hour battery life, lightweight 318-g design, plus ASUS Aura Sync RGB lighting <br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 38.png" alt="ROG">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta S Wireless Gaming Headset</h5>
+        <p class="card-text">
+          Lightweight wireless gaming headset with 2.4 GHz and Bluetooth connectivity, 50 mm ASUS Essence drivers,
+           AI Beamforming Microphones with AI Noise Cancelation, compatible with PCs, Macs, PlayStation® 5, Nintendo Switch™ <br><br><br><br>
+            <button class="btn">BUY NOW</button>
+          
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 39.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix Go BT Gaming Headset</h5>
+        <p class="card-text">
+          Bluetooth® wireless gaming headset with Qualcomm® aptX™ Adaptive audio technology, Active Noise cancelation (ANC) technology, ASUS AI Noise-Canceling Microphone,
+           low-latency performance and compatibility with PCs, Nintendo Switch™, smart devices and PS5™ <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 40.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix Go 2.4 Gaming Headset</h5>
+        <p class="card-text">
+         ROG Strix Go 2.4 is a USB-C® 2.4 GHz wireless gaming headset equipped with an included 3.5 mm cable and an AI Noise-Canceling Microphone
+          that provides low-latency performance across PC, Mac, Nintendo Switch™, PS5 and smart devices. <br><br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 41.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Pelta Gaming Headset</h5>
+        <p class="card-text">
+         Tri-mode RGB gaming headset with ROG SpeedNova wireless technology, 50 mm ROG titanium-plated diaphragm drivers, refined wireless sound
+          signature, 10 mm super-wideband boom microphone, lightweight 309-g design, plus ASUS Aura Sync RGB lighting <br><br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 42.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta SEVA Edition Gaming Headset</h5>
+        <p class="card-text">
+         EVA-inspired design, lightweight USB-C gaming headset with AI noise-canceling mic, MQA rendering technology,
+          Hi-Res ESS 9281 QUAD DAC, RGB lighting, compatible with PC, Nintendo Switch™ and Sony PlayStation®5 <br><br><br><br><br><br><br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 43.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Fusion II 500 Gaming Headset</h5>
+        <p class="card-text">
+          RGB gaming headset with high resolution ESS 9280 Quad DAC™, deep bass and immersive virtual 7.1 surround sound, AI Beamforming Microphones
+           with AI Noise Cancelation, Game Chat volume control, compatible with PCs, PlayStation® 5, Nintendo Switch™ and Xbox <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 44.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta S Animate Gaming Headset</h5>
+        <p class="card-text">
+          Lightweight USB-C® gaming headset with customizable AniMe Matrix™ display,
+           hi-fi ESS 9281 Quad DAC™, MQA, AI Noise-Canceling Mic, compatible with PCs, PlayStation® 5, Nintendo Switch™ <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 45.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta Origin Gaming Headset</h5>
+        <p class="card-text">
+            ROG gaming headset with red LED lighting rings, a microphone and USB-C® connection for gaming on PCs, Macs, smartphones and gaming consoles <br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 46.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta S Gaming Headset</h5>
+        <p class="card-text"> 
+         Lightweight USB-C gaming headset with AI noise-canceling mic, MQA rendering technology,
+          Hi-Res ESS 9281 QUAD DAC, RGB lighting, compatible with PC, Nintendo Switch™ and Sony PlayStation®5 <br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 47.png " alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix Go Gaming Headset</h5>
+        <p class="card-text">
+           ROG Strix Go USB-C gaming headset with AI noise-canceling microphone delivers 
+           immersive gaming audio and incredible comfort, with support for PC, Mac, Nintendo Switch, smart devices and PS5 <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 48.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Delta White Edition Gaming Headset</h5>
+        <p class="card-text">
+          RGB gaming headset with Hi-Res ESS Quad-DAC, circular RGB lighting effect and USB-C connector for PCs, PS5, consoles and mobile gaming <br><br><br><br><br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 49.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Theta 7.1 Gaming Headset</h5>
+        <p class="card-text">
+         USB-C gaming headset with 7.1 surround sound, AI noise-cancelling microphone, 
+         ROG home-theater-grade 7.1 DAC, ESS quad-drivers for PC, PS5, Nintendo Switch and smart devices <br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 50.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix Go BT Gaming Headset</h5>
+        <p class="card-text">
+         Bluetooth® wireless gaming headset with Qualcomm® aptX™ Adaptive audio technology, Active Noise cancelation (ANC) technology, ASUS AI Noise-Canceling Microphone,
+          low-latency performance and compatibility with PCs, Nintendo Switch™, smart devices and PS5™ <br><br>
+          <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 51.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix Go Core Electro Punk Gaming Headset</h5>
+        ROG Strix Go Core Electro Punk gaming headset delivers immersive gaming audio and incredible comfort and supports PC, PS4, Xbox One, Nintendo switch and mobile devices <br><br><br><br>
+        <font face="Champion Gothic Middleweight">
+
+            <button class="btn">BUY NOW</button>
+        </font>
+      </div>
+    </div>
+  </div><br>
+</body>
+</html>

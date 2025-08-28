@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROG Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* background: #111; */
+    }
+
+    /* Navbar container */
+    .navbar {
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+    }
+
+    /* Left Logo */
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    .navbar .logo span {
+      color: #ff0000;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* Menu */
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      margin: 0 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Right side (ASUS + search) */
+    .navbar .right-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .asus-logo img {
+      width: 98px;
+      margin-right: 20px;
+    }
+
+    .navbar .search {
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%; /* for 3 slides */
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .slide img {
+      width: 35%;
+      
+      object-fit: cover;
+    }
+
+    /* Caption */
+    /* .caption {
+      position: absolute;
+      bottom: 20%;
+      left: 10%;
+      color: white;
+    } */
+
+    /* .caption h1 {
+      font-size: 60px;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.2;
+    } */
+
+    /* .caption p {
+      font-size: 22px;
+      color: #ffcc00;
+      font-weight: bold;
+    } */
+
+    /* Controls */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 30px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+    .lable{
+       width: 100%;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+      
+    }
+     .img-left {
+     
+      justify-content: center;
+      align-items: center;
+      float: center;
+      border-radius: 8px; /* makes rounded corners */
+      width: 150px; /* optional size */
+      padding:70px ;
+      margin-right: 10px;
+    }
+    /* card */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;              /* allows wrapping on smaller screens */
+      gap: 20px;                    /* space between cards */
+      justify-content: center;      /* centers cards evenly */
+    }
+
+    .card {
+      width: 18rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+      font-weight: bold;
+    }
+
+    .card-subtitle {
+      font-size: 1rem;
+      color: #6c757d;
+      margin: 0 0 12px 0;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .card-link {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 12px;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* btn */
+
+    .btn {
+      background-color: #007bff; /* Blue background */
+      color: rgb(255, 255, 255);              /* White text */
+      padding: 10px 20px;        /* Space inside */
+      border: none;              /* No border */
+      border-radius: 6px;        /* Rounded corners */
+      cursor: pointer;  
+      font-family: Champion Gothic Middleweight;         /* Pointer on hover */
+      font-size: 16px;           /* Text size */
+    }
+
+    .btn:hover {
+      background-color: #0056b3; /* Darker blue when hovered */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <!-- Left Logo -->
+    <div class="logo">
+      <img src="img/logo asus.png" alt="ROG Logo">
+      <!-- <span>REPUBLIC OF GAMERS</span> -->
+    </div>
+
+    <!-- Center Menu -->
+    <ul>
+       <li><a href="index.html">HOME</a></li>
+      <li><a href="page1.html">LABTOP</a></li>
+      <li><a href="page2.html">MOINTORS</a></li>
+      <li><a href="page3.html">HEADSET& AUDIO</a></li>
+      <li><a href="Contect.html">CONTECT</a></li>
+      <li><a href="#">SUPPORT</a></li>
+    </ul>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="asus-logo">
+        <img src="img/image copy 2.png" alt="ASUS Logo" >
+      </div>
+      <div class="search">
+        <img src="img/Icon search.png" alt="" width="25px">
+      </div>
+    </div>
+  </div>
+
+     <!-- banner   -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="img/fwebp (8).webp" alt="ROG Ally" >
+        
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="img/fwebp (7).webp" alt="Innovation">
+        <div class="caption">
+         
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="img/fwebp (9).webp" alt="ROG Community">
+        
+      </div>
+
+    </div>
+  
+
+    <!-- Controls -->
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+  </div>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+
+    function moveSlide(step) {
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Auto play every 5s
+    setInterval(() => moveSlide(1), 5000);
+  </script>
+<div class="container" align="center">
+    <a href="page1.html">
+     
+      <img src="img/image copy 3.png" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page2.html">
+
+      <img src="img/fwebp (5).webp" alt="Left Image" class="img-left" >
+    </a>
+    <a href="page3.html">
+
+      <img src="img/image copy 4.png" alt="Left Image" class="img-left" >
+    </a>
+    <!-- <img src="img/fwebp (5).webp" alt="Centered Image" class="center-img">
+    <img src="img/image copy 4.png" alt="Right Image" class="img-right" width="80px"> -->
+    
+  </div>
+  <!-- card -->
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 20.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG STRIX XG17AHP</h5>
+        <p class="card-text">
+          ROG Strix XG17AHP Portable USB Type-C Gaming Monitor – 17.3-inch, IPS, FHD (FullHD, 1920x1080),
+           240Hz(Above 144Hz), Adaptive-sync, Non-Glare, USB-C, Micro-HDMI, Built-in battery for laptop,
+            camera, console, ROG Tripod, ROG Bag, Smart cover, Eye care <br><br><br>
+             <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 21.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG STRIX XG17AHPE</h5>
+        <p class="card-text">
+          ROG Strix XG17AHPE Portable USB Type-C Gaming Monitor – 17.3-inch, IPS, FHD (FullHD, 1920x1080), 
+          240Hz(Above 144Hz), 3ms response time, Adaptive-sync, Non-Glare, USB-C, Micro-HDMI,
+           Built-in battery for laptop camera console, Smart Cover, Eyecare <br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 29.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG248QSG Ace</h5>
+        <p class="card-text">
+          24 inch (23.8 inch viewable) Full HD (1920 x 1080), 270Hz* (Above 144Hz),
+           1ms GTG, USB Type-C, Extreme Low Motion Blur Sync, 130% sRGB, FreeSync Premium, HDR <br><br><br><br><br><br>
+           <button class="btn">BUY NOW</button>
+          
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 30.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG258QMG</h5>
+        <p class="card-text">
+          ROG Strix XG258QMG eSports Gaming Monitor — 25 inch (24.5 inch viewable)
+           FHD (1920 x 1080), 280 Hz (OC), TN, 1 ms GTG (0.2 ms minimum), HDR, DisplayWidget Center <br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 24.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG259QNG</h5>
+        <p class="card-text">
+          ROG Strix XG259QNG gaming monitor ― 25-inch (24.5-inch viewable) FHD (1920 x 1080),
+           380 Hz (OC), Fast IPS, 1 ms GTG (0.3 ms minimum), HDR, DisplayWidget Center <br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 25.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG259QNG-W</h5>
+        <p class="card-text">
+          ROG Strix XG259QNG-W gaming monitor ― 25-inch (24.5-inch viewable) FHD (1920 x 1080),
+           380 Hz (OC), Fast IPS, 1 ms GTG (0.3 ms minimum), HDR, DisplayWidget Center <br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 26.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG259CS</h5>
+        <p class="card-text">
+          ROG Strix XG259CS USB Type-C Gaming Monitor – 24.5 inch 1920x1080, 180Hz (Above 144Hz), 
+          1ms (GTG), Fast IPS, ELMB Sync, USB Type-C, tripod socket, DisplayWidget Center, tripod socket, HDR <br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 27.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG259CMS</h5>
+        <p class="card-text">
+          ROG Strix XG259CMS USB Type-C Gaming Monitor – 24.5 inch 1920x1080, 310Hz (Above 144Hz), 1ms (GTG), Fast IPS, 
+          ELMB Sync, USB Type-C, G-Sync compatible (under processing), tripod socket , DisplayWidget Center, tripod socket, HDR <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 22.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG249CM</h5>
+        <p class="card-text">
+          ROG Strix XG248QSG Ace Esports Gaming Monitor — 24.1-inch FHD (1920 x 1080)
+           Super TN panel, 610Hz refresh rate (overclocked), 0.1ms response time (min.), 
+           ELMB 2, VRR, low input lag, DisplayHDR™ 400, tripod socket, DisplayWidget Center, HDMI 2.1 <br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 28.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Swift Pro PG248QP</h5>
+        <p class="card-text">
+          ROG Swift Pro PG248QP NVIDIA® G-SYNC® esports gaming monitor ― 24.1-inch FHD, 540 Hz overclocked (above 360Hz), 
+          Esports-TN panel, NVIDIA® Reflex Analyzer, ULMB 2, adjustable base, ESS codec, DisplayHDR™ 400 <br><br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 23.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Swift 360Hz PG259QNR</h5>
+        <p class="card-text"> 
+          ASUS ROG SWIFT 360Hz PG259QNR eSports NVIDIA® G-SYNC® Gaming Monitor – 25 inch (24.5 inch viewable) FHD (1920 x 1080), 
+          NVIDIA Reflex Latency Analyzer, 360 Hz, Fast IPS, 1 ms (GTG), ROG Desk Mount Kit <br><br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 31.png " alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">DOMINATE WITH THE FASTEST</h5>
+        <p class="card-text">
+           Swift PG258Q Gaming Monitor – 25 inch (24.5 inch viewable) FHD (1920x1080), Native 240Hz (above 144Hz), 1ms, G-SYNC <br><br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/image copy 32.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix OLED XG32UCDS</h5>
+        <p class="card-text">
+          ROG Strix OLED XG32UCDS gaming monitor ― 32-inch (31.5-inch viewable) 4K UHD QD-OLED panel, 165 Hz, 0.03 ms, custom heatsink, Neo Proximity Sensor,
+           ASUS OLED Care Pro, uniform brightness, G-SYNC® compatible, 99% DCI-P3, and DisplayWidget Center <br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 33.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG27ACMEG-G Hatsune Miku Edition</h5>
+        <p class="card-text">
+          ROG Strix XG27ACMEG-G Hatsune Miku Edition Monitor – 27-inch 2560x1440, 260Hz OC (Above 144Hz), 0.3ms (min.), Fast IPS, Extreme Low Motion Blur Sync,
+           USB Type-C, G-Sync compatible, DisplayWidget Center, tripod socket, HDR, Aura Sync <br><br><br><br><br>
+            <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 34.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Swift OLED PG32UCDMR</h5>
+        <p class="card-text">
+          ROG Swift OLED PG32UCDMR gaming monitor ― 32-inch (31.5 inch viewable) 4K (3840 x 2160) QD-OLED panel, 
+          240 Hz, 0.03 ms (GTG), G-SYNC® compatible, custom heatsink, Neo Proximity Sensor, uniform brightness, 
+          99% DCI-P3, OLED Care Pro, 90 W Type-C®, and ASUS DisplayWidget Center, DisplayPort™ 2.1a UHBR20 (80Gbps full bandwidth) <br><br>
+           <button class="btn">BUY NOW</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/image copy 35.png" alt="Flag">
+      <div class="card-body">
+        <h5 class="card-title">ROG Strix XG248QSG Ace</h5>
+        ROG Strix XG248QSG Ace Esports Gaming Monitor — 24.1-inch FHD (1920 x 1080) Super TN panel, 610Hz refresh rate (overclocked),
+         0.1ms response time (min.), ELMB 2, VRR, low input lag, DisplayHDR™ 400, tripod socket, DisplayWidget Center, HDMI 2.1 <br><br><br><br><br><br>
+         <button class="btn">BUY NOW</button>
+      </div>
+    </div>
+  </div><br>
+</body>
+</html>
